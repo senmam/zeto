@@ -1,8 +1,0 @@
-git:
-  - pierwsze odpalenie:
-    - git config --global user.email "kont.pustelnik@gmail.com"
-    - git config --global user.name "Marek Pustelnik"  
-
-docker:
-  - podstawowe polecenia:
-    - docker ps

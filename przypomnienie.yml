@@ -1,0 +1,65 @@
+git:
+  - pierwsze odpalenie:
+    - git config --global user.email "kont.pustelnik@gmail.com"
+    - git config --global user.name "Marek Pustelnik"  
+
+docker:
+  - podstawowe polecenia:
+    - odpalenie kontenera z przekierowaniem portow, w tle, i nazwa:
+      -   docker run -d -p 8080:80 --name httpd httpd
+    - podpięcie do kontenera:
+      - docker exec -it httpd bash
+    - podgląd logow:
+      - docker logs -f httpd
+minnikube:
+  - instalacja:
+    - curl -LO https://storage.googleapis.com/minikube/releases/latest/minikube_latest_amd64.deb
+    - dpkg -i minikube_latest_amd64.deb
+    - nie odpalamy jako root, trzeba dodac usera do grupy docker:
+      - sudo usermod -aG docker tester
+  - odpalenie pierwszego klastra:
+    - minikube start --force --driver=docker
+  
+
+
+minkube deployments:
+  - uruchomienie nginx na klastrze (domyslnie jeden pod, potem mozna zmienic przez replicas):
+    - kubectl create deployment nginx --image=nginx
+    - kubectl scale deployment nginx --replicas=0
+  - wystawienie nginx na zewnatrz:
+    - kubectl expose deployment nginx --type=NodePort --port=80 --target-port=80
+  - sprawddzenie adresu aplikacji po wystawieniu przez expose (NodePort):
+        - minikube service nginx --url
+  
+  - wgranie nowej wersji obrazu z oficjalnego repo:
+    - kubectl set image deployment/nginx nginx=nginx:1.28
+    - kubectl rollout status deployment/nginx
+  - usuniecie deploymentu:
+    - kubectl delete deployment nginx
+
+
+
+linux:
+  - apt:
+    - wyszukiwanie pakietu zawierajacego binarke o nazwie "ps":
+      - apt install apt-file
+      - apt-file update
+    - wyszukiwanie pakietow po nazwach, opisach:
+      - apt search '^mc' # wyszukaj pakiet ktorego nazwa zaczyna sie od mc*
+      - apt search midnight commander # wyszukaj pakiet ktory w opisie ma "midnight commander"
+
+  - procesy:
+    - wyswietl procesy wraz ze sciezka do binarki:
+      - ps -C nginx -o pid,exe,args
+
+
+- minkube logs --file=logs.txt
+
+
+Polecenie	Znaczenie
+kubectl get pods	Lista kontenerów (Podów)
+kubectl get deployments	Lista wdrożeń
+kubectl get services	Lista usług
+kubectl describe pod	Szczegóły Poda
+kubectl logs nazwa-poda	Logi aplikacji
+kubectl delete deployment nginx	Usunięcie aplikacji
