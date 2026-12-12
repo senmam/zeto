@@ -17,7 +17,8 @@ DOCKER:
       - docker logs -f httpd
 
   - tworzenie wlasnych obrazów:
-
+    - Dockerfile reference:
+        - https://docs.docker.com/reference/dockerfile/
 
 
 
@@ -33,13 +34,14 @@ MINIKUBE:
   
 
 
+
 MINIKUBE DEPLOYMENTS:
   - uruchomienie nginx na klastrze (domyslnie jeden pod, potem mozna zmienic przez replicas):
     - kubectl create deployment nginx --image=nginx
     - kubectl scale deployment nginx --replicas=0
   - wystawienie nginx na zewnatrz:
     - kubectl expose deployment nginx --type=NodePort --port=80 --target-port=80
-  - sprawddzenie adresu aplikacji po wystawieniu przez expose (NodePort):
+  - sprawdzenie adresu aplikacji po wystawieniu przez expose (NodePort):
         - minikube service nginx --url
   
   - wgranie nowej wersji obrazu z oficjalnego repo:
@@ -90,6 +92,7 @@ MINIKUBE DEPLOYMENTS:
 
 
 
+
 LINUX:
   - apt:
     - wyszukiwanie pakietu zawierajacego binarke o nazwie "ps":
@@ -102,9 +105,12 @@ LINUX:
   - procesy:
     - wyswietl procesy wraz ze sciezka do binarki:
       - ps -C nginx -o pid,exe,args
+      - minkube logs --file=logs.txt
 
 
-- minkube logs --file=logs.txt
+
+
+
 
 
 Polecenie	Znaczenie
