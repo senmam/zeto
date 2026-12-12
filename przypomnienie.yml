@@ -1,9 +1,13 @@
-git:
+GIT:
   - pierwsze odpalenie:
     - git config --global user.email "kont.pustelnik@gmail.com"
     - git config --global user.name "Marek Pustelnik"  
 
-docker:
+
+
+
+
+DOCKER:
   - podstawowe polecenia:
     - odpalenie kontenera z przekierowaniem portow, w tle, i nazwa:
       -   docker run -d -p 8080:80 --name httpd httpd
@@ -11,7 +15,14 @@ docker:
       - docker exec -it httpd bash
     - podgląd logow:
       - docker logs -f httpd
-minnikube:
+
+  - tworzenie wlasnych obrazów:
+
+
+
+
+
+MINIKUBE:
   - instalacja:
     - curl -LO https://storage.googleapis.com/minikube/releases/latest/minikube_latest_amd64.deb
     - dpkg -i minikube_latest_amd64.deb
@@ -22,7 +33,7 @@ minnikube:
   
 
 
-minkube deployments:
+MINIKUBE DEPLOYMENTS:
   - uruchomienie nginx na klastrze (domyslnie jeden pod, potem mozna zmienic przez replicas):
     - kubectl create deployment nginx --image=nginx
     - kubectl scale deployment nginx --replicas=0
@@ -32,14 +43,54 @@ minkube deployments:
         - minikube service nginx --url
   
   - wgranie nowej wersji obrazu z oficjalnego repo:
-    - kubectl set image deployment/nginx nginx=nginx:1.28
-    - kubectl rollout status deployment/nginx
+    - kubectl get deployment nginx-custom -o wide #sprawdzenie aktualnej wersji obrazu
+    - kubectl set image deployment/nginx nginx=nginx:1.28 #ustalenie nowej wersji
+    - kubectl rollout status deployment/nginx #odpalenie podów z nowa wersja image
   - usuniecie deploymentu:
     - kubectl delete deployment nginx
+  
+  - wgranie wersji nginx-custom:
+    - kubectl get deployment nginx-custom -o wide  #sprawdzenie aktualnej wersji image nginx-custom
+    - tworzenie wersji custom obrazu:
+      # mkdir nginx-custom
+      # cd nginx-custom
+      # tworzymy index.html
+
+      #<!DOCTYPE html>
+      #<html>
+      #<head>
+        #<title>Moje Kubernetes</title>
+      #</head>
+      #<body>
+        #<h1>Witaj w moim NGINX!</h1>
+        #<p>Moja pierwsza własna aplikacja w Minikube.</p>
+      #</body>
+      #</html>
+
+    - tworzymy Dockerfile:
+
+      #FROM nginx:1.28
+
+      #LABEL maintainer="admin"
+      #LABEL description="My custom NGINX image"
+
+      #COPY index.html /usr/share/nginx/html/index.html
+
+      #EXPOSE 80
+    - budujemy obraz:
+      - docker build -t nginx-custom:v1 .
+    - ladujemy obraz do repo wewnetrznego minikube:
+      - minikube image load nginx-custom:v1
+    - wdrazamy obraz na minkube:
+        - kubectl create deployment nginx-custom   --image=nginx-custom:v1 
+
+    - sprawdzamy wersje deploymentu:
+      - kubectl describe deployment nginx-custom
 
 
 
-linux:
+
+LINUX:
   - apt:
     - wyszukiwanie pakietu zawierajacego binarke o nazwie "ps":
       - apt install apt-file
