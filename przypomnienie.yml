@@ -11,6 +11,7 @@ DOCKER:
   - podstawowe polecenia:
     - odpalenie kontenera z przekierowaniem portow, w tle, i nazwa:
       -   docker run -d -p 8080:80 --name httpd httpd
+      -   docker run -d   --name debian-ssh   -p 2222:22   debian-ssh
     - podpięcie do kontenera:
       - docker exec -it httpd bash
     - podgląd logow:
@@ -31,6 +32,17 @@ MINIKUBE:
       - sudo usermod -aG docker tester
   - odpalenie pierwszego klastra:
     - minikube start --force --driver=docker
+
+
+  - sprawdzenie zdefiniowanych klastrow:
+    - minkube profile list
+  - dodanie nowego klastra:
+    - minikube start -p dev --driver=docker --force # dodanie klastra "dev"
+    - wykonanie koment kubectl na iinnym klastrze:
+      - kubectl get svc --context=dev 
+  - usuniecie klastra, delete:
+    - minikube delete -p dev
+
   
 
 
@@ -89,6 +101,12 @@ MINIKUBE DEPLOYMENTS:
     - sprawdzamy wersje deploymentu:
       - kubectl describe deployment nginx-custom
 
+    - podpiecie do poda:
+      - kubectl exec -it nginx-custom-6bc74558d5-4wkpc -- /bin/bash
+m:v1 .
+    - ladujemy obraz do repo wewnetrznego minikube:
+      - minikube image load nginx-custom:v1
+    - wdrazamy obraz na minkube:
 
 
 
@@ -106,6 +124,9 @@ LINUX:
     - wyswietl procesy wraz ze sciezka do binarki:
       - ps -C nginx -o pid,exe,args
       - minkube logs --file=logs.txt
+  - serwisy:
+    - pliki serwisów znajduja sie w : /etc/systemd/system/
+    
 
 
 
