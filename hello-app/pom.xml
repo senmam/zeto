@@ -10,17 +10,16 @@
     <groupId>pl.example</groupId>
     <artifactId>hello-app</artifactId>
     <version>1.0.0</version>
-    <packaging>jar</packaging>
 
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>3.5.7</version>
+        <version>3.4.5</version>
         <relativePath/>
     </parent>
 
     <properties>
-        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <java.version>17</java.version>
     </properties>
 
     <dependencies>
@@ -40,3 +39,4 @@
     </build>
 
 </project>
+

@@ -1,4 +1,3 @@
-
 package pl.example;
 
 import org.springframework.boot.SpringApplication;
@@ -16,6 +15,6 @@ public class HelloApplication {
 
     @GetMapping("/")
     public String hello() {
-        return "Hello aplikacja zbudowana w Maven";
+        return "Hello aplikacja";
     }
 }
