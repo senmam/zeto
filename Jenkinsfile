@@ -4,15 +4,13 @@ pipeline {
 
     stages {
 
-        stage('Build') {
-
-        stage('Checkout') {
+       stage('Checkout') {
                                     
             steps {
                 sh 'java -version'
                 sh 'mvn -version'
                 sh 'mvn clean package'
-                
+
                 git branch: 'main',
                     url: 'https://github.com/senmam/zeto.git'
             }
