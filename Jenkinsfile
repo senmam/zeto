@@ -1,7 +1,7 @@
 node {
     stage('Preparation') { // for display purposes
         // Get some code from a GitHub repository
-        git 'https://github.com/senmam/zeto.git'
+        git clone 'https://github.com/senmam/zeto.git'
     }
     stage('Build') {
         // Run the build. You must have Maven installed.
