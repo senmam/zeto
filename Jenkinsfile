@@ -17,7 +17,6 @@ pipeline {
         }
 
         stage('Build') {
-            steps {
                 steps {
                      dir('hello-app') {
                         sh 'pwd'
