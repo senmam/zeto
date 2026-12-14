@@ -18,7 +18,12 @@ pipeline {
 
         stage('Build') {
             steps {
-                sh 'cd hello-app && mvn clean package'
+                steps {
+                   sh '''
+                        cd hello-app
+                        pwd
+                        mvn clean package
+                       '''
             }
         }
     }
