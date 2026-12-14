@@ -3,16 +3,16 @@ pipeline {
     agent any
 
     stages {
-        
+
         stage('Build') {
+
+        stage('Checkout') {
+                                    
             steps {
                 sh 'java -version'
                 sh 'mvn -version'
                 sh 'mvn clean package'
-            }
-
-        stage('Checkout') {
-            steps {
+                
                 git branch: 'main',
                     url: 'https://github.com/senmam/zeto.git'
             }
