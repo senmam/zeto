@@ -19,4 +19,3 @@ public class HelloApplication {
         return "Hello aplikacja zbudowana w Maven";
     }
 }
-
