@@ -7,7 +7,7 @@
 
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>pl.szk szkolenie</groupId>
+    <groupId>pl.szkolenie</groupId>
     <artifactId>java-swing-postgres</artifactId>
     <version>1.0-SNAPSHOT</version>
 
