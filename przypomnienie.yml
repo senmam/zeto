@@ -103,10 +103,14 @@ MINIKUBE DEPLOYMENTS:
 
     - podpiecie do poda:
       - kubectl exec -it nginx-custom-6bc74558d5-4wkpc -- /bin/bash
-m:v1 .
+
     - ladujemy obraz do repo wewnetrznego minikube:
       - minikube image load nginx-custom:v1
-    - wdrazamy obraz na minkube:
+
+    - odpalenie poda z yaml:
+      - kubectl apply -f nginx.yaml  
+    - forward portow:
+      - kubectl port-forward service/nginx-service 8080:80  
 
 
 
@@ -130,6 +134,54 @@ LINUX:
 
 
 
+POSTGRES:
+  - bazy danych:
+    - \l #lista baz
+    - \c nazwa_bazy # podlacz sie do bazy
+  - schematy:
+    - \dn # wyswietl schematy
+    - \dt nazwa_schematu.* # wyswietl tabele w schemacie
+    - tworzenie schematow: create schema raporty
+    - usuwanie:  drop schema raporty, drop schema raporty cascade # jesli w schemie są obiekty
+    - pobranie danych z tabeli w schamacie: select * from nazwa_schamtu.nazwa_tabeli
+  - uzytkownicy:
+    - \du #lista uzytkownikow (uzytkownik to tak na prawde rola z uprawnieniami)
+    - tworzenie: create role marek with password  'alamakota';
+    - update hasla: alter role marek with password  'alamakota';
+    - usuniecie: drop user marek;
+
+  - uprawnienia do bazy:
+    - GRANT CONNECT ON DATABASE jira TO marek:  #podlączenie się do bazy 'c'
+      - GRANT ALL PRIVILEGES ON DATABASE ea TO marek; # daje uprawnienie CTc
+      - REVOKE CONNECT ON DATABASE jira FROM marek;
+  - uprawnienia do schematu:
+    - \dn+
+    - GRANT USAGE ON SCHEMA raporty TO marek;: # moze korzystac z obiektów w schemacie
+  - uprawnienia do obiektow w schemacie:
+    - \dp raporty.*
+    - GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA raporty TO marek;    # uprawnienia do tabel/sekwencji
+    
+  - transakcje:
+    - BEGIN – rozpoczęcie transakcji.
+    - COMMIT – zatwierdzenie zmian.
+    - ROLLBACK – wycofanie zmian.
+
+
+    
+
+
+
+
+a	INSERT	Dodawanie rekordów
+r	SELECT	Odczytywanie rekordów
+w	UPDATE	Modyfikowanie rekordów
+d	DELETE	Usuwanie rekordów
+
+
+
+C	CREATE	Możliwość tworzenia schematów w bazie
+T	TEMPORARY	Możliwość tworzenia tabel tymczasowych
+c	CONNECT	Możliwość łączenia się z bazą
 
 
 
